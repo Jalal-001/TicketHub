@@ -1,5 +1,7 @@
+
 @TicketHub.Api_HostAddress = http://localhost:5043
 
+### Create Event
 POST https://localhost:7089/events
 Content-Type: application/json
 
@@ -11,5 +13,9 @@ Content-Type: application/json
   "seatsPerRow": 50,
   "price": 25
 }
+
+### Reserve Seat
+POST https://localhost:7089/events/1/seats/8/reservations
+Content-Type: application/json
 
 ###
