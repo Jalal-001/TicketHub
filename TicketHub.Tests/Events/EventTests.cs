@@ -68,7 +68,7 @@ namespace TicketHub.Tests.Events
             newEvent.AddSeats(1, 1, 50.0m);
             //Act
             var seat = newEvent.Seats.Single();
-            seat.Reserve();
+            seat.Reserve("test-user", TimeProvider.System.GetUtcNow().UtcDateTime);
             seat.Release();
             //Assert
             Assert.Equal(SeatStatus.Available, seat.Status);
@@ -83,10 +83,10 @@ namespace TicketHub.Tests.Events
 
             //Act
             var seat = newEvent.Seats.Single();
-            seat.Reserve();
+            seat.Reserve("test-user", TimeProvider.System.GetUtcNow().UtcDateTime);
 
             // Assert
-            var exception = Assert.Throws<DomainException>(seat.Reserve);
+            var exception = Assert.Throws<DomainException>(() => seat.Reserve("test-user", TimeProvider.System.GetUtcNow().UtcDateTime));
             Assert.Equal("SeatNotAvailable", exception.Code);
         }
 
@@ -98,7 +98,7 @@ namespace TicketHub.Tests.Events
             newEvent.AddSeats(1, 1, 50.0m);
             //Act
             var seat = newEvent.Seats.Single();
-            seat.Reserve();
+            seat.Reserve("test-user", TimeProvider.System.GetUtcNow().UtcDateTime);
             //Assert
             Assert.Equal(SeatStatus.Reserved, seat.Status);
         }
@@ -126,7 +126,7 @@ namespace TicketHub.Tests.Events
             newEvent.AddSeats(1, 1, 50.0m);
             //Act
             var seat = newEvent.Seats.Single();
-            seat.Reserve();
+            seat.Reserve("test-user", TimeProvider.System.GetUtcNow().UtcDateTime);
             seat.Sell();
             //Assert
             Assert.Equal(SeatStatus.Sold, seat.Status);

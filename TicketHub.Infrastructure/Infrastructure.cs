@@ -4,9 +4,13 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using TicketHub.Application.Abstractions;
 using TicketHub.Application.Events;
+using TicketHub.Application.Reservations;
+using TicketHub.Application.Seats;
 using TicketHub.Domain.Entities;
 using TicketHub.Infrastructure.Databases.MSSQL.DbContexts;
 using TicketHub.Infrastructure.Events;
+using TicketHub.Infrastructure.Reservations;
+using TicketHub.Infrastructure.Seats;
 
 namespace TicketHub.Infrastructure
 {
@@ -63,6 +67,8 @@ namespace TicketHub.Infrastructure
 
             // Add repositories
             services.AddScoped<IEventRepository, EventRepository>();
+            services.AddScoped<ISeatRepository, SeatRepository>();
+            services.AddScoped<IReservationRepository, ReservationRepository>();
 
             return services;
         }

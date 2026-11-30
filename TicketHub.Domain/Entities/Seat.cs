@@ -34,13 +34,15 @@ namespace TicketHub.Domain.Entities
             Status = SeatStatus.Available;
         }
 
-        public void Reserve()
+        public Reservation Reserve(string userId, DateTime nowUtc)
         {
             if (Status != SeatStatus.Available)
             {
                 throw new DomainException("SeatNotAvailable", $"Seat {Row}-{Number} is not available.");
             }
             Status = SeatStatus.Reserved;
+
+            return new Reservation(userId, Id, nowUtc.AddMinutes(10));
         }
 
         public void Sell()

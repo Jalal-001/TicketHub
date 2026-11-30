@@ -1,0 +1,41 @@
+﻿using TicketHub.Application.Abstractions;
+using TicketHub.Application.Exceptions;
+using TicketHub.Application.Reservations.AddReservation;
+using TicketHub.Application.Seats;
+
+namespace TicketHub.Application.Reservations
+{
+    public class ReservationService : IReservationService
+    {
+        private readonly IReservationRepository _reservationRepository;
+        private readonly ISeatRepository _seatRepository;
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly TimeProvider _timeProvider;
+        public ReservationService(IReservationRepository reservationRepository,
+                                  IUnitOfWork unitOfWork,
+                                  ISeatRepository seatRepository,
+                                  TimeProvider timeProvider)
+        {
+            _reservationRepository = reservationRepository;
+            _unitOfWork = unitOfWork;
+            _seatRepository = seatRepository;
+            _timeProvider = timeProvider;
+        }
+
+        public async Task<ReservationDto> AddAsync(AddReservationCommand command, CancellationToken cancellationToken)
+        {
+            var seat = await _seatRepository.GetAsync(eventId: command.EventId, seatId: command.SeatId, cancellationToken);
+
+            if (seat is null)
+            {
+                throw new NotFoundException($"Seat {command.SeatId} not found.");
+            }
+            var reservation = seat.Reserve("test-user", _timeProvider.GetUtcNow().UtcDateTime);
+
+            await _reservationRepository.AddAsync(reservation, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            return new ReservationDto { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt };
+        }
+    }
+}
