@@ -21,6 +21,8 @@ builder.Services.AddControllers();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<NotFoundExceptionHandler>();
 builder.Services.AddExceptionHandler<DomainExceptionHandler>();
+builder.Services.AddExceptionHandler<ConflictExceptionHandler>();
+
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 

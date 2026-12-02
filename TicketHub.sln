@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35919.96
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12405.243 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
@@ -14,6 +14,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketHub.Infrastructure", "TicketHub.Infrastructure\TicketHub.Infrastructure.csproj", "{1046DBC6-08DC-4808-B649-AB147AD7C608}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketHub.Tests", "TicketHub.Tests\TicketHub.Tests.csproj", "{3F2E2A21-26E6-4DFD-A197-3343FAD15D51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketHub.Load", "TicketHub.Load\TicketHub.Load.csproj", "{C1A654B0-7F1A-4184-981B-CD28F1DB52F1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,6 +43,10 @@ Global
 		{3F2E2A21-26E6-4DFD-A197-3343FAD15D51}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3F2E2A21-26E6-4DFD-A197-3343FAD15D51}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3F2E2A21-26E6-4DFD-A197-3343FAD15D51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1A654B0-7F1A-4184-981B-CD28F1DB52F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1A654B0-7F1A-4184-981B-CD28F1DB52F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1A654B0-7F1A-4184-981B-CD28F1DB52F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1A654B0-7F1A-4184-981B-CD28F1DB52F1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -51,6 +57,7 @@ Global
 		{639C7169-77A2-4460-B289-6A635520A94B} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{1046DBC6-08DC-4808-B649-AB147AD7C608} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{3F2E2A21-26E6-4DFD-A197-3343FAD15D51} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{C1A654B0-7F1A-4184-981B-CD28F1DB52F1} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {18DA6510-1EF8-4B8E-880A-48DEC9BBCF72}

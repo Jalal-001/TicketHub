@@ -24,6 +24,8 @@ namespace TicketHub.Infrastructure.Databases.MSSQL.EntityConfigurations
                 .IsRequired()
                 .HasMaxLength(25);
 
+            builder.Property<byte[]>("RowVersion").IsRowVersion();
+
             builder.HasOne(s => s.Event)
                 .WithMany(e => e.Seats)
                 .HasForeignKey(s => s.EventId)

@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TicketHub.Application.Abstractions;
+using TicketHub.Application.Exceptions;
 using TicketHub.Domain.Entities;
 
 namespace TicketHub.Infrastructure.Databases.MSSQL.DbContexts
@@ -22,6 +23,18 @@ namespace TicketHub.Infrastructure.Databases.MSSQL.DbContexts
             }
 
             base.OnModelCreating(modelBuilder);
+        }
+
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await base.SaveChangesAsync(cancellationToken);
+            }
+            catch (DbUpdateConcurrencyException ex)
+            {
+                throw new ConflictException("The resource was modified by another request.", ex);
+            }
         }
 
         public DbSet<Event> Events => Set<Event>();

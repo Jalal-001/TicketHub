@@ -59,7 +59,7 @@ namespace TicketHub.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Events", (string)null);
+                    b.ToTable("Events");
                 });
 
             modelBuilder.Entity("TicketHub.Domain.Entities.Order", b =>
@@ -100,7 +100,7 @@ namespace TicketHub.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("TicketHub.Domain.Entities.OrderItem", b =>
@@ -127,7 +127,7 @@ namespace TicketHub.Infrastructure.Migrations
 
                     b.HasIndex("SeatId");
 
-                    b.ToTable("OrderItems", (string)null);
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("TicketHub.Domain.Entities.Reservation", b =>
@@ -172,7 +172,7 @@ namespace TicketHub.Infrastructure.Migrations
 
                     b.HasIndex("SeatId");
 
-                    b.ToTable("Reservations", (string)null);
+                    b.ToTable("Reservations");
                 });
 
             modelBuilder.Entity("TicketHub.Domain.Entities.Seat", b =>
@@ -203,6 +203,11 @@ namespace TicketHub.Infrastructure.Migrations
                     b.Property<int>("Row")
                         .HasColumnType("int");
 
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(25)
@@ -222,7 +227,7 @@ namespace TicketHub.Infrastructure.Migrations
                     b.HasIndex("EventId", "Row", "Number")
                         .IsUnique();
 
-                    b.ToTable("Seats", (string)null);
+                    b.ToTable("Seats");
                 });
 
             modelBuilder.Entity("TicketHub.Domain.Entities.OrderItem", b =>

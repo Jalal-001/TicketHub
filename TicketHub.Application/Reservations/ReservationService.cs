@@ -30,6 +30,7 @@ namespace TicketHub.Application.Reservations
             {
                 throw new NotFoundException($"Seat {command.SeatId} not found.");
             }
+            await Task.Delay(200, cancellationToken);
             var reservation = seat.Reserve("test-user", _timeProvider.GetUtcNow().UtcDateTime);
 
             await _reservationRepository.AddAsync(reservation, cancellationToken);
