@@ -13,7 +13,7 @@ namespace TicketHub.Api.Endpoints.Reservations.AddReservation
 
         public async Task<IResult> Handle(int eventId, int seatId, IReservationService reservationService, CancellationToken cancellationToken)
         {
-            var reservation = await reservationService.AddAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken);
+            var reservation = await reservationService.AddWithTransactionAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken);
             return Results.Created($"/reservations/{reservation.Id}", new AddReservationResponse { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt });
         }
     }

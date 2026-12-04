@@ -1,24 +1,23 @@
-﻿using TicketHub.Load.Reservations;
+﻿using System.Diagnostics;
+using TicketHub.Load.Reservations;
 
 var reservationLoad = new ReservationLoad();
 
 Console.WriteLine("Starting reservation load...");
+
+var stopWatch = new Stopwatch();
+stopWatch.Start();
+
 var results = await reservationLoad.StartReservationLoad();
+
+stopWatch.Stop();
+Console.WriteLine($"Total time taken: {stopWatch.ElapsedMilliseconds} ms");
 
 foreach (var result in results)
 {
     Console.WriteLine($"Response: {result.StatusCode}");
-    await result.Content.ReadAsStringAsync().ContinueWith(task =>
-    {
-        if (task.IsCompletedSuccessfully)
-        {
-            Console.WriteLine($"Response Content: {task.Result}");
-        }
-        else
-        {
-            Console.WriteLine($"Error reading response content: {task.Exception?.Message}");
-        }
-    });
+
+    Console.WriteLine($"Response Content: {await result.Content.ReadAsStringAsync()}");
 }
 
 Console.ReadKey();

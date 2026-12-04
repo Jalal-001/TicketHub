@@ -38,5 +38,24 @@ namespace TicketHub.Application.Reservations
 
             return new ReservationDto { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt };
         }
+
+        public async Task<ReservationDto> AddWithTransactionAsync(AddReservationCommand command, CancellationToken cancellationToken)
+        {
+            await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
+
+            var seat = await _seatRepository.GetWithForUpdateAsync(eventId: command.EventId, seatId: command.SeatId, cancellationToken);
+            if (seat is null)
+            {
+                throw new NotFoundException($"Seat {command.SeatId} not found.");
+            }
+            await Task.Delay(200, cancellationToken);
+            var reservation = seat.Reserve("test-user", _timeProvider.GetUtcNow().UtcDateTime);
+
+            await _reservationRepository.AddAsync(reservation, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+
+            return new ReservationDto { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt };
+        }
     }
 }

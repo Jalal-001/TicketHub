@@ -37,6 +37,12 @@ namespace TicketHub.Infrastructure.Databases.MSSQL.DbContexts
             }
         }
 
+        public async Task<ITransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
+        {
+            var transaction = await Database.BeginTransactionAsync(cancellationToken);
+            return new EfTransaction(transaction);
+        }
+
         public DbSet<Event> Events => Set<Event>();
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();

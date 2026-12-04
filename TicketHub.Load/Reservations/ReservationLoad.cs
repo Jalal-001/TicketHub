@@ -1,7 +1,4 @@
-﻿using System.Buffers.Text;
-using System.Text;
-
-namespace TicketHub.Load.Reservations
+﻿namespace TicketHub.Load.Reservations
 {
     public class ReservationLoad
     {
@@ -10,6 +7,7 @@ namespace TicketHub.Load.Reservations
             using var httpClient = new HttpClient();
 
             var start = new TaskCompletionSource();
+
             var baseUrl = "http://localhost:5043";
             var tasks = Enumerable.Range(0, 50).Select(async _ =>
             {
@@ -19,6 +17,7 @@ namespace TicketHub.Load.Reservations
 
             start.SetResult();
             var responses = await Task.WhenAll(tasks);
+
             return responses;
         }
     }
