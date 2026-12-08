@@ -6,5 +6,6 @@ namespace TicketHub.Application.Reservations
     {
         Task<ReservationDto> AddAsync(AddReservationCommand command, CancellationToken cancellationToken);
         Task<ReservationDto> AddWithTransactionAsync(AddReservationCommand command, CancellationToken cancellationToken);
+        Task<ReservationDto> AddAtomicAsync(AddReservationCommand command, CancellationToken cancellationToken);
     }
 }

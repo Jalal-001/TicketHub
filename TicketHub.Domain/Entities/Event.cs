@@ -1,4 +1,4 @@
-﻿using TicketHub.Domain.Exceptions;
+﻿using TicketHub.Domain.Errors;
 
 namespace TicketHub.Domain.Entities
 {
@@ -27,15 +27,15 @@ namespace TicketHub.Domain.Entities
         {
             if (_seats.Any())
             {
-                throw new DomainException("SeatsAlreadyAdded", "Seats have already been added to this event.");
+                throw EventErrors.SeatsAlreadyAdded();
             }
             if (rows <= 0 || seatsPerRow <= 0)
             {
-                throw new DomainException("InvalidSeatInput", "Rows and seats per row must be greater than zero.");
+                throw EventErrors.InvalidSeatInput("Rows and seats per row must be greater than zero.");
             }
             if (price < 0)
             {
-                throw new DomainException("InvalidSeatInput", "Seat price cannot be negative.");
+                throw EventErrors.InvalidSeatInput("Seat price cannot be negative.");
             }
 
             for (int row = 1; row <= rows; row++)

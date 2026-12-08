@@ -25,6 +25,10 @@ namespace TicketHub.Infrastructure.Databases.MSSQL.EntityConfigurations
                 .WithMany()
                 .HasForeignKey(r => r.SeatId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasIndex(r => r.SeatId, "UX_Reservations_SeatId_Active")
+                   .HasFilter("[Status] = 'Active'")
+                   .IsUnique();
         }
     }
 }

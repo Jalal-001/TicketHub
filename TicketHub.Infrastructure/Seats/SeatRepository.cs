@@ -23,5 +23,20 @@ namespace TicketHub.Infrastructure.Seats
                     .FromSqlInterpolated($"SELECT * FROM Seats WITH (UPDLOCK, ROWLOCK) WHERE Id = {seatId} AND EventId = {eventId}")
                     .FirstOrDefaultAsync(cancellationToken);
         }
+
+        public async Task<bool> TryReserveAsync(int eventId, int seatId, CancellationToken cancellationToken)
+        {
+            var rowsAffected = await _ticketHubDbContext
+                                    .Seats
+                                    .Where(s => s.Id == seatId && s.EventId == eventId && s.Status == SeatStatus.Available)
+                                    .ExecuteUpdateAsync(s => s.SetProperty(s => s.Status, SeatStatus.Reserved), cancellationToken);
+
+            return rowsAffected == 1;
+        }
+
+        public async Task<bool> ExistsAsync(int eventId, int seatId, CancellationToken cancellationToken)
+        {
+            return await _ticketHubDbContext.Seats.AnyAsync(s => s.Id == seatId && s.EventId == eventId, cancellationToken);
+        }
     }
 }

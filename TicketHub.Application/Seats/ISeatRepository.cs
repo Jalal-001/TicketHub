@@ -7,5 +7,7 @@ namespace TicketHub.Application.Seats
     {
         Task<Seat?> GetAsync(int eventId, int seatId, CancellationToken cancellationToken);
         Task<Seat?> GetWithForUpdateAsync(int eventId, int seatId, CancellationToken cancellationToken);
+        Task<bool> TryReserveAsync(int eventId, int seatId, CancellationToken cancellationToken);
+        Task<bool> ExistsAsync(int eventId, int seatId, CancellationToken cancellationToken);
     }
 }

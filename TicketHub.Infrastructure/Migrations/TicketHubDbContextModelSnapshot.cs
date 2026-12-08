@@ -170,7 +170,9 @@ namespace TicketHub.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SeatId");
+                    b.HasIndex(new[] { "SeatId" }, "UX_Reservations_SeatId_Active")
+                        .IsUnique()
+                        .HasFilter("[Status] = 'Active'");
 
                     b.ToTable("Reservations");
                 });

@@ -2,6 +2,8 @@
 using TicketHub.Application.Exceptions;
 using TicketHub.Application.Reservations.AddReservation;
 using TicketHub.Application.Seats;
+using TicketHub.Domain.Entities;
+using TicketHub.Domain.Errors;
 
 namespace TicketHub.Application.Reservations
 {
@@ -55,6 +57,28 @@ namespace TicketHub.Application.Reservations
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
+            return new ReservationDto { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt };
+        }
+
+        public async Task<ReservationDto> AddAtomicAsync(AddReservationCommand command, CancellationToken cancellationToken)
+        {
+            await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
+
+            var seatReserved = await _seatRepository.TryReserveAsync(eventId: command.EventId, seatId: command.SeatId, cancellationToken);
+
+            await Task.Delay(200, cancellationToken);
+
+            if (!seatReserved)
+            {
+                throw await _seatRepository.ExistsAsync(eventId: command.EventId, seatId: command.SeatId, cancellationToken)
+                                                ? SeatErrors.SeatNotAvailable(command.SeatId)
+                                                : new NotFoundException($"Seat {command.SeatId} not found.");
+            }
+
+            var reservation = Reservation.CreateForReservedSeat("test-user", command.SeatId, _timeProvider.GetUtcNow().UtcDateTime);
+            await _reservationRepository.AddAsync(reservation, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
             return new ReservationDto { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt };
         }
     }

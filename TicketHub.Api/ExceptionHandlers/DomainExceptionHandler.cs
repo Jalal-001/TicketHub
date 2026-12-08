@@ -12,14 +12,21 @@ namespace TicketHub.Api.ExceptionHandlers
             if (exception is DomainException domainException)
             {
                 logger.LogWarning("Domain rule violation: {Code} {Message}", domainException.Code, domainException.Message);
-                httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
+
+                httpContext.Response.StatusCode = domainException.ErrorKind switch
+                {
+                    DomainErrorKind.Conflict => StatusCodes.Status409Conflict,
+                    DomainErrorKind.InvalidOperation => StatusCodes.Status400BadRequest,
+                    _ => StatusCodes.Status500InternalServerError
+                };
+
                 return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
                 {
                     HttpContext = httpContext,
                     Exception = domainException,
                     ProblemDetails = new ProblemDetails
                     {
-                        Type = domainException.GetType().Name,
+                        Type = domainException.Code,
                         Title = "Domain error",
                         Detail = domainException.Message,
                         Extensions =

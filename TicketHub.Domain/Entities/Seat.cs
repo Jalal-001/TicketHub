@@ -1,4 +1,5 @@
-﻿using TicketHub.Domain.Exceptions;
+﻿using TicketHub.Domain.Errors;
+using TicketHub.Domain.Exceptions;
 
 namespace TicketHub.Domain.Entities
 {
@@ -29,7 +30,7 @@ namespace TicketHub.Domain.Entities
         {
             if (Status != SeatStatus.Reserved)
             {
-                throw new DomainException("SeatNotReserved", $"Seat {Row}-{Number} is not reserved.");
+                throw SeatErrors.SeatNotReserved(Row, Number);
             }
             Status = SeatStatus.Available;
         }
@@ -38,18 +39,18 @@ namespace TicketHub.Domain.Entities
         {
             if (Status != SeatStatus.Available)
             {
-                throw new DomainException("SeatNotAvailable", $"Seat {Row}-{Number} is not available.");
+                throw SeatErrors.SeatNotAvailable(Row, Number);
             }
             Status = SeatStatus.Reserved;
 
-            return new Reservation(userId, Id, nowUtc.AddMinutes(10));
+            return new Reservation(userId, Id, nowUtc);
         }
 
         public void Sell()
         {
             if (Status != SeatStatus.Reserved)
             {
-                throw new DomainException("SeatNotReserved", $"Seat {Row}-{Number} is not reserved.");
+                throw SeatErrors.SeatNotReserved(Row, Number);
             }
             Status = SeatStatus.Sold;
         }
