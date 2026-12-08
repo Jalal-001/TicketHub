@@ -11,16 +11,23 @@ namespace TicketHub.Api.Endpoints.Reservations.AddReservation
                 .WithTags("Reservations");
         }
 
-        public async Task<IResult> Handle(int eventId, int seatId, string mode, IReservationService reservationService, CancellationToken cancellationToken)
+        public async Task<IResult> Handle(int eventId, int seatId, IReservationService reservationService, CancellationToken cancellationToken, ReservationMode mode = ReservationMode.Optimistic)
         {
             var reservation = mode switch
             {
-                "atomic" => await reservationService.AddAtomicAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken),
-                "optimistic" => await reservationService.AddAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken),
-                "pessimistic" => await reservationService.AddWithTransactionAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken),
+                ReservationMode.Optimistic => await reservationService.AddAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken),
+                ReservationMode.Pessimistic => await reservationService.AddWithTransactionAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken),
+                ReservationMode.Atomic => await reservationService.AddAtomicAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken),
                 _ => throw new NotImplementedException(),
             };
             return Results.Created($"/reservations/{reservation.Id}", new AddReservationResponse { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt });
+        }
+
+        public enum ReservationMode
+        {
+            Atomic,
+            Optimistic,
+            Pessimistic
         }
     }
 }

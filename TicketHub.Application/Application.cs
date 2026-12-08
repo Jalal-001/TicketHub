@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using TicketHub.Application.Events;
+using TicketHub.Application.Options;
 using TicketHub.Application.Reservations;
 
 namespace TicketHub.Application
@@ -17,6 +18,10 @@ namespace TicketHub.Application
 
             services.AddValidatorsFromAssembly(typeof(Application).Assembly);
 
+            services.AddOptions<RaceTestOptions>()
+                .BindConfiguration(RaceTestOptions.SectionName)
+                .Validate(o => o.DelayMs >= 0, "DelayMs must be a non-negative value")
+                .ValidateOnStart();
 
             return services;
         }

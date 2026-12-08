@@ -1,5 +1,7 @@
-﻿using TicketHub.Application.Abstractions;
+﻿using Microsoft.Extensions.Options;
+using TicketHub.Application.Abstractions;
 using TicketHub.Application.Exceptions;
+using TicketHub.Application.Options;
 using TicketHub.Application.Reservations.AddReservation;
 using TicketHub.Application.Seats;
 using TicketHub.Domain.Entities;
@@ -12,16 +14,19 @@ namespace TicketHub.Application.Reservations
         private readonly IReservationRepository _reservationRepository;
         private readonly ISeatRepository _seatRepository;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IOptions<RaceTestOptions> _options;
         private readonly TimeProvider _timeProvider;
         public ReservationService(IReservationRepository reservationRepository,
                                   IUnitOfWork unitOfWork,
                                   ISeatRepository seatRepository,
-                                  TimeProvider timeProvider)
+                                  TimeProvider timeProvider,
+                                  IOptions<RaceTestOptions> options)
         {
             _reservationRepository = reservationRepository;
             _unitOfWork = unitOfWork;
             _seatRepository = seatRepository;
             _timeProvider = timeProvider;
+            _options = options;
         }
 
         public async Task<ReservationDto> AddAsync(AddReservationCommand command, CancellationToken cancellationToken)
@@ -32,7 +37,7 @@ namespace TicketHub.Application.Reservations
             {
                 throw new NotFoundException($"Seat {command.SeatId} not found.");
             }
-            await Task.Delay(200, cancellationToken);
+            await Task.Delay(_options.Value.DelayMs, cancellationToken);
             var reservation = seat.Reserve("test-user", _timeProvider.GetUtcNow().UtcDateTime);
 
             await _reservationRepository.AddAsync(reservation, cancellationToken);
@@ -50,7 +55,7 @@ namespace TicketHub.Application.Reservations
             {
                 throw new NotFoundException($"Seat {command.SeatId} not found.");
             }
-            await Task.Delay(200, cancellationToken);
+            await Task.Delay(_options.Value.DelayMs, cancellationToken);
             var reservation = seat.Reserve("test-user", _timeProvider.GetUtcNow().UtcDateTime);
 
             await _reservationRepository.AddAsync(reservation, cancellationToken);
@@ -66,7 +71,7 @@ namespace TicketHub.Application.Reservations
 
             var seatReserved = await _seatRepository.TryReserveAsync(eventId: command.EventId, seatId: command.SeatId, cancellationToken);
 
-            await Task.Delay(200, cancellationToken);
+            await Task.Delay(_options.Value.DelayMs, cancellationToken);
 
             if (!seatReserved)
             {
