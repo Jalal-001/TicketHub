@@ -2,7 +2,7 @@
 
 A ticket sales API built as a hands-on practice project for concurrency control, transactions and data consistency in a high-contention domain (seat reservation). Work in progress.
 
-**Stack:** C#, .NET [version], ASP.NET Core, EF Core, SQL Server, Docker Compose
+**Stack:** C#, .NET 9.0, ASP.NET Core, EF Core, SQL Server, Docker Compose
 
 ## Why this project
 
