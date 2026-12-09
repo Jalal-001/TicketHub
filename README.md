@@ -26,7 +26,7 @@ Local benchmark (50 concurrent requests, one seat, 200 ms of work per request), 
 | Optimistic (`rowversion`) | ~1.6 – 4 s |
 | Pessimistic (`UPDLOCK`) | ~11 – 12.7 s |
 
-The decision and trade-offs are documented in docs/adr/0001-seat-reservation-concurrency.md.
+The decision and trade-offs are documented in docs/adr/0001-seat-reservation-concurrency.md .
 
 ## Design notes
 
