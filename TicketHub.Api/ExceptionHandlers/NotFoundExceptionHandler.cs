@@ -20,7 +20,7 @@ namespace TicketHub.Api.ExceptionHandlers
                     Exception = notFoundException,
                     ProblemDetails = new ProblemDetails
                     {
-                        Type = notFoundException.GetType().Name,
+                        Type = notFoundException.Code,
                         Title = "Resource not found",
                         Detail = notFoundException.Message
                     }

@@ -19,12 +19,17 @@ namespace TicketHub.Infrastructure.Implementations
             await _ticketHubDbContext.Set<TEntity>().AddAsync(entity, cancellationToken);
         }
 
+        public async Task AddRangeAsync(IEnumerable<TEntity> entities, CancellationToken cancellationToken)
+        {
+            await _ticketHubDbContext.Set<TEntity>().AddRangeAsync(entities, cancellationToken);
+        }
+
         public async Task DeleteAsync(int id, CancellationToken cancellationToken)
         {
             var entity = await _ticketHubDbContext.Set<TEntity>().FindAsync(id, cancellationToken);
             if (entity == null)
             {
-                throw new NotFoundException($"Entity with id {id} not found.");
+                throw new NotFoundException("EntityNotFound", $"Entity with id {id} not found.");
             }
             _ticketHubDbContext.Set<TEntity>().Remove(entity);
         }

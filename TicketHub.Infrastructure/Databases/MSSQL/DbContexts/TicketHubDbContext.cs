@@ -34,11 +34,11 @@ namespace TicketHub.Infrastructure.Databases.MSSQL.DbContexts
             }
             catch (DbUpdateConcurrencyException ex)
             {
-                throw new ConflictException("The resource was modified by another request.", ex);
+                throw new ConflictException("CONFLICT", "The resource was modified by another request.", ex);
             }
             catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
             {
-                throw new ConflictException("A unique constraint was violated.", ex);
+                throw new ConflictException("CONFLICT", "A unique constraint was violated.", ex);
             }
         }
 

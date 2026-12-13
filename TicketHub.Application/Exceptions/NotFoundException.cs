@@ -6,13 +6,15 @@
         {
 
         }
-        public NotFoundException(string message) : base(message)
+        public NotFoundException(string code, string message) : base(message)
         {
-
+            Code = code;
         }
-        public NotFoundException(string message, Exception innerException) : base(message, innerException)
+        public NotFoundException(string code, string message, Exception innerException) : base(message, innerException)
         {
-
+            Code = code;
         }
+
+        public string Code { get; init; } = null!;
     }
 }

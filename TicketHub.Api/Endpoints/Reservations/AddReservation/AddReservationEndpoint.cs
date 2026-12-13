@@ -20,7 +20,7 @@ namespace TicketHub.Api.Endpoints.Reservations.AddReservation
                 ReservationMode.Atomic => await reservationService.AddAtomicAsync(new AddReservationCommand { EventId = eventId, SeatId = seatId }, cancellationToken),
                 _ => throw new NotImplementedException(),
             };
-            return Results.Created($"/reservations/{reservation.Id}", new AddReservationResponse { Id = reservation.Id, ExpiresAt = reservation.ExpiresAt });
+            return Results.Created($"/reservations/{reservation.Id}", new AddReservationResponse { Id = reservation.Id, SeatId = reservation.SeatId, ExpiresAt = reservation.ExpiresAt });
         }
 
         public enum ReservationMode

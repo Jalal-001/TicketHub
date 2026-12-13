@@ -1,4 +1,5 @@
 ﻿using TicketHub.Domain.Entities;
+using TicketHub.Domain.Errors;
 using TicketHub.Domain.Exceptions;
 
 namespace TicketHub.Tests.Events
@@ -30,7 +31,7 @@ namespace TicketHub.Tests.Events
             var @event = new Event("Concert", "Stadium", DateTime.UtcNow.AddDays(10));
             //Act & Assert
             var exception = Assert.Throws<DomainException>(() => @event.AddSeats(rows, seatsPerRow, price));
-            Assert.Equal("InvalidSeatInput", exception.Code);
+            Assert.Equal(EventErrorTexts.InvalidSeatInput, exception.Code);
         }
 
         [Theory]
@@ -42,7 +43,7 @@ namespace TicketHub.Tests.Events
             @event.AddSeats(rows, seatsPerRow, price);
             //Act & Assert
             var exception = Assert.Throws<DomainException>(() => @event.AddSeats(rows, seatsPerRow, price));
-            Assert.Equal("SeatsAlreadyAdded", exception.Code);
+            Assert.Equal(EventErrorTexts.SeatsAlreadyAdded, exception.Code);
         }
 
         [Fact]
@@ -57,7 +58,7 @@ namespace TicketHub.Tests.Events
 
             //Assert
             var exception = Assert.Throws<DomainException>(seat.Release);
-            Assert.Equal("SeatNotReserved", exception.Code);
+            Assert.Equal(SeatErrorTexts.SeatNotReserved, exception.Code);
         }
 
         [Fact]
@@ -87,7 +88,7 @@ namespace TicketHub.Tests.Events
 
             // Assert
             var exception = Assert.Throws<DomainException>(() => seat.Reserve("test-user", TimeProvider.System.GetUtcNow().UtcDateTime));
-            Assert.Equal("SeatNotAvailable", exception.Code);
+            Assert.Equal(SeatErrorTexts.SeatNotAvailable, exception.Code);
         }
 
         [Fact]
@@ -115,7 +116,7 @@ namespace TicketHub.Tests.Events
 
             //Assert
             var exception = Assert.Throws<DomainException>(seat.Sell);
-            Assert.Equal("SeatNotReserved", exception.Code);
+            Assert.Equal(SeatErrorTexts.SeatNotReserved, exception.Code);
         }
 
         [Fact]

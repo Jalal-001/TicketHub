@@ -21,8 +21,6 @@
             start.SetResult();
             var responses = await Task.WhenAll(tasks);
 
-
-
             return responses;
         }
     }

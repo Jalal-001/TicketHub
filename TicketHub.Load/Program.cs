@@ -12,8 +12,6 @@ stopWatch.Stop();
 Console.WriteLine($"Total time taken: {stopWatch.ElapsedMilliseconds} ms");
 
 results.Select(r => r.StatusCode).GroupBy(s => s).ToList().ForEach(g =>
-{
+            {
     Console.WriteLine($"Status Code: {g.Key}, Count: {g.Count()}");
 });
-
-Console.ReadKey();

@@ -7,6 +7,7 @@ namespace TicketHub.Api.ExceptionHandlers
                             IProblemDetailsService problemDetailsService,
                             ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
     {
+        private const string InternalServerErrorType = "InternalServerError";
         public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
         {
             logger.LogError("An unhandled exception occurred: {Exception}", exception);
@@ -19,8 +20,8 @@ namespace TicketHub.Api.ExceptionHandlers
                 Exception = exception,
                 ProblemDetails = new ProblemDetails
                 {
-                    Type = "InternalServerError",
-                    Title = "An error occured",
+                    Type = InternalServerErrorType,
+                    Title = "An error occurred",
                     Detail = "An unexpected error occurred. Please try again later or contact support if the problem persists."
                 }
             });

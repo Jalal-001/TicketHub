@@ -1,5 +1,4 @@
 ﻿using TicketHub.Domain.Errors;
-using TicketHub.Domain.Exceptions;
 
 namespace TicketHub.Domain.Entities
 {

@@ -52,7 +52,7 @@ namespace TicketHub.Application.Events
         {
             var eventSeats = await _eventRepository.GetEventSeatsAsync(id, status, cancellationToken);
 
-            return eventSeats ?? throw new NotFoundException($"Event {id} was not found.");
+            return eventSeats ?? throw new NotFoundException("EventNotFound", $"Event {id} was not found.");
         }
     }
 }

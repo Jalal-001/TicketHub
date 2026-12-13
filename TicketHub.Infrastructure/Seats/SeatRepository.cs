@@ -38,5 +38,12 @@ namespace TicketHub.Infrastructure.Seats
         {
             return await _ticketHubDbContext.Seats.AnyAsync(s => s.Id == seatId && s.EventId == eventId, cancellationToken);
         }
+
+        public async Task<List<Seat>> GetManyAsync(int eventId, int[] seatIds, CancellationToken cancellationToken)
+        {
+            return await _ticketHubDbContext.Seats
+                .Where(s => s.EventId == eventId && seatIds.Contains(s.Id))
+                .ToListAsync(cancellationToken);
+        }
     }
 }
