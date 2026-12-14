@@ -1,20 +1,18 @@
 ﻿namespace TicketHub.Application.Exceptions
 {
-    public class NotFoundException : Exception
+    public sealed class NotFoundException : Exception
     {
-        public NotFoundException()
-        {
+        public string Code { get; }
 
-        }
-        public NotFoundException(string code, string message) : base(message)
-        {
-            Code = code;
-        }
-        public NotFoundException(string code, string message, Exception innerException) : base(message, innerException)
+        private NotFoundException(string code, string message) : base(message)
         {
             Code = code;
         }
 
-        public string Code { get; init; } = null!;
+        public static NotFoundException For<TEntity>(object key) =>
+                new NotFoundException($"{typeof(TEntity).Name}.NotFound", $"{typeof(TEntity).Name} '{key}' was not found.");
+
+        public static NotFoundException For<TEntity>(IEnumerable<int> keys) =>
+            For<TEntity>(string.Join(", ", keys));
     }
 }

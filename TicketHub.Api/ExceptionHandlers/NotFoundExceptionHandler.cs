@@ -22,7 +22,11 @@ namespace TicketHub.Api.ExceptionHandlers
                     {
                         Type = notFoundException.Code,
                         Title = "Resource not found",
-                        Detail = notFoundException.Message
+                        Detail = notFoundException.Message,
+                        Extensions =
+                        {
+                            ["code"] = notFoundException.Code
+                        }
                     }
                 });
             }

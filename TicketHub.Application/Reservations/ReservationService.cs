@@ -40,7 +40,7 @@ namespace TicketHub.Application.Reservations
 
             if (seat is null)
             {
-                throw new NotFoundException("NOT_FOUND", $"Seat {command.SeatId} not found.");
+                throw NotFoundException.For<Seat>(command.SeatId);
             }
             await Task.Delay(_options.Value.DelayMs, cancellationToken);
             var reservation = seat.Reserve("test-user", _timeProvider.GetUtcNow().UtcDateTime);
@@ -58,7 +58,7 @@ namespace TicketHub.Application.Reservations
             var seat = await _seatRepository.GetWithForUpdateAsync(eventId: command.EventId, seatId: command.SeatId, cancellationToken);
             if (seat is null)
             {
-                throw new NotFoundException("NOT_FOUND", $"Seat {command.SeatId} not found.");
+                throw NotFoundException.For<Seat>(command.SeatId);
             }
             await Task.Delay(_options.Value.DelayMs, cancellationToken);
             var reservation = seat.Reserve("test-user", _timeProvider.GetUtcNow().UtcDateTime);
@@ -81,8 +81,8 @@ namespace TicketHub.Application.Reservations
             if (!seatReserved)
             {
                 throw await _seatRepository.ExistsAsync(eventId: command.EventId, seatId: command.SeatId, cancellationToken)
-                                                ? SeatErrors.SeatNotAvailable(command.SeatId)
-                                                : new NotFoundException("NOT_FOUND", $"Seat {command.SeatId} not found.");
+                                                ? throw SeatErrors.SeatNotAvailable(command.SeatId)
+                                                : NotFoundException.For<Seat>(command.SeatId);
             }
 
             var reservation = Reservation.CreateForReservedSeat("test-user", command.SeatId, _timeProvider.GetUtcNow().UtcDateTime);
@@ -105,7 +105,7 @@ namespace TicketHub.Application.Reservations
 
             if (seats.Count != command.SeatIds.Length)
             {
-                throw new NotFoundException("NOT_FOUND", $"Seats {string.Join(", ", command.SeatIds.Except(seats.Select(s => s.Id)))} not found.");
+                throw NotFoundException.For<Seat>(command.SeatIds.Except(seats.Select(s => s.Id)));
             }
 
             await Task.Delay(_options.Value.DelayMs, cancellationToken);

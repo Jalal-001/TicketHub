@@ -29,7 +29,7 @@ namespace TicketHub.Domain.Entities
         {
             if (Status != SeatStatus.Reserved)
             {
-                throw SeatErrors.SeatNotReserved(Row, Number);
+                throw SeatErrors.SeatNotReserved(Id);
             }
             Status = SeatStatus.Available;
         }
@@ -38,7 +38,7 @@ namespace TicketHub.Domain.Entities
         {
             if (Status != SeatStatus.Available)
             {
-                throw SeatErrors.SeatNotAvailable(Row, Number);
+                throw SeatErrors.SeatNotAvailable(Id);
             }
             Status = SeatStatus.Reserved;
 
@@ -49,7 +49,7 @@ namespace TicketHub.Domain.Entities
         {
             if (Status != SeatStatus.Reserved)
             {
-                throw SeatErrors.SeatNotReserved(Row, Number);
+                throw SeatErrors.SeatNotReserved(Id);
             }
             Status = SeatStatus.Sold;
         }

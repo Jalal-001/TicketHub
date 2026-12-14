@@ -29,7 +29,7 @@ namespace TicketHub.Infrastructure.Implementations
             var entity = await _ticketHubDbContext.Set<TEntity>().FindAsync(id, cancellationToken);
             if (entity == null)
             {
-                throw new NotFoundException("EntityNotFound", $"Entity with id {id} not found.");
+                throw NotFoundException.For<TEntity>(id);
             }
             _ticketHubDbContext.Set<TEntity>().Remove(entity);
         }
