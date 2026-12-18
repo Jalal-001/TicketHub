@@ -1,17 +1,14 @@
-﻿using System.Diagnostics;
-using TicketHub.Load.Reservations;
+﻿using TicketHub.Load.Reservations;
 
-var reservationLoad = new ReservationLoad();
 
-var stopWatch = new Stopwatch();
-stopWatch.Start();
+Console.WriteLine("Starting reservation load with many seats...");
 
-var results = await reservationLoad.StartReservationLoad();
+var reservationLoader = new ReservationLoad();
+var responses = await reservationLoader.StartReservationLoadWithManySeats();
 
-stopWatch.Stop();
-Console.WriteLine($"Total time taken: {stopWatch.ElapsedMilliseconds} ms");
+foreach (var response in responses)
+{
+    Console.WriteLine($"Response: {response.StatusCode}|{response.Content.ReadAsStringAsync().Result}");
+}
 
-results.Select(r => r.StatusCode).GroupBy(s => s).ToList().ForEach(g =>
-            {
-    Console.WriteLine($"Status Code: {g.Key}, Count: {g.Count()}");
-});
+Console.ReadKey();

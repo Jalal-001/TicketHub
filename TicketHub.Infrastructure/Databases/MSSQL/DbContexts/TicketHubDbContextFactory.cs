@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace TicketHub.Infrastructure.Databases.MSSQL.DbContexts
 {
@@ -20,7 +21,7 @@ namespace TicketHub.Infrastructure.Databases.MSSQL.DbContexts
                 .UseSqlServer(connectionString)
                 .Options;
 
-            return new TicketHubDbContext(options);
+            return new TicketHubDbContext(options, NullLogger<TicketHubDbContext>.Instance);
         }
     }
 }

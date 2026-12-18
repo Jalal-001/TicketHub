@@ -22,12 +22,5 @@ namespace TicketHub.Api.Endpoints.Reservations.AddReservation
             };
             return Results.Created($"/reservations/{reservation.Id}", new AddReservationResponse { Id = reservation.Id, SeatId = reservation.SeatId, ExpiresAt = reservation.ExpiresAt });
         }
-
-        public enum ReservationMode
-        {
-            Atomic,
-            Optimistic,
-            Pessimistic
-        }
     }
 }

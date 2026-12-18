@@ -12,6 +12,6 @@
             Code = code;
         }
 
-        public string Code { get; init; } = null!;
+        public string Code { get; }
     }
 }

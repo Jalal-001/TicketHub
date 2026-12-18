@@ -1,5 +1,6 @@
 ﻿using TicketHub.Api.Endpoints.Reservations.AddReservation;
 using TicketHub.Application.Reservations;
+using TicketHub.Application.Reservations.AddReservation;
 using TicketHub.Application.Reservations.AddReservationWithManySeats;
 
 namespace TicketHub.Api.Endpoints.Reservations.AddReservationWithManySeats
@@ -12,9 +13,18 @@ namespace TicketHub.Api.Endpoints.Reservations.AddReservationWithManySeats
                 .WithTags("Reservations");
         }
 
-        public async Task<IResult> Handle(int eventId, AddReservationWithManySeatsRequest request, IReservationService reservationService, CancellationToken cancellationToken)
+        public async Task<IResult> Handle(int eventId, AddReservationWithManySeatsRequest request, IReservationService reservationService, CancellationToken cancellationToken, ReservationMode mode = ReservationMode.Optimistic)
         {
-            var reservations = await reservationService.AddWithManySeatsAsync(new AddReservationWithManySeatsCommand { EventId = eventId, SeatIds = request.SeatIds }, cancellationToken);
+            IReadOnlyList<ReservationDto> reservations;
+
+            if (mode == ReservationMode.Sequential)
+            {
+                reservations = await reservationService.AddWithManySeatsSequentiallyAsync(new AddReservationWithManySeatsCommand { EventId = eventId, SeatIds = request.SeatIds }, cancellationToken);
+            }
+            else
+            {
+                reservations = await reservationService.AddWithManySeatsAsync(new AddReservationWithManySeatsCommand { EventId = eventId, SeatIds = request.SeatIds }, cancellationToken);
+            }
 
             IReadOnlyList<AddReservationResponse> response = reservations.ToAddReservationResponse();
 
