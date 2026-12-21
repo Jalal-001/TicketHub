@@ -11,7 +11,7 @@ namespace TicketHub.Application
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
             services.AddSingleton(TimeProvider.System);
-
+            
             // Add application services
             services.AddScoped<IEventService, EventService>();
             services.AddScoped<IReservationService, ReservationService>();

@@ -1,8 +1,20 @@
 
 @TicketHub.Api_HostAddress = http://localhost:5043
+@TicketHub.Api2_HostAddress = http://localhost:5044
+
+
+### Get Events
+GET {{TicketHub.Api_HostAddress}}/events
+Accept: application/json
+###
+
+### Get Events
+GET {{TicketHub.Api2_HostAddress}}/events
+Accept: application/json
+###
 
 ### Create Event
-POST https://localhost:7089/events
+POST {{TicketHub.Api_HostAddress}}/events
 Content-Type: application/json
 
 {
@@ -13,15 +25,29 @@ Content-Type: application/json
   "seatsPerRow": 50,
   "price": 25
 }
+###
+### Create Event
+POST {{TicketHub.Api2_HostAddress}}/events
+Content-Type: application/json
+
+{
+  "name": "Rock Night",
+  "venue": "Baku Crystal Hall",
+  "startsAt": "2027-01-15T19:00:00Z",
+  "rows": 20,
+  "seatsPerRow": 50,
+  "price": 25
+}
+###
 
 ### Reserve Seat
-POST https://localhost:7089/events/1/seats/2/reservations
+POST {{TicketHub.Api_HostAddress}}/events/1/seats/2/reservations
 Content-Type: application/json
 
 ###
 
 ### Reserve with many seats
-POST https://localhost:7089/events/1/reservations
+POST {{TicketHub.Api_HostAddress}}/events/1/reservations
 Content-Type: application/json
 
 {

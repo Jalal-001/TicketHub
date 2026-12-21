@@ -9,6 +9,7 @@ using TicketHub.Application.Seats;
 using TicketHub.Domain.Entities;
 using TicketHub.Infrastructure.Databases.MSSQL.DbContexts;
 using TicketHub.Infrastructure.Events;
+using TicketHub.Infrastructure.Implementations;
 using TicketHub.Infrastructure.Reservations;
 using TicketHub.Infrastructure.Seats;
 
@@ -69,6 +70,8 @@ namespace TicketHub.Infrastructure
             services.AddScoped<IEventRepository, EventRepository>();
             services.AddScoped<ISeatRepository, SeatRepository>();
             services.AddScoped<IReservationRepository, ReservationRepository>();
+            services.AddMemoryCache();
+            services.AddSingleton<ICacheService, MemoryCacheService>();
 
             return services;
         }
